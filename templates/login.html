@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Iniciar sesión{% endblock %}
+
+{% block content %}
+
+<h2 class="text-2xl font-bold mb-2 text-blue-900">
+    🔐 Iniciar sesión
+</h2>
+
+<p class="text-gray-500 mb-8">
+    Accede con tu cuenta para gestionar los animales.
+</p>
+
+<div class="grid md:grid-cols-2 gap-8 items-start">
+
+    <!-- Formulario -->
+    <div class="bg-white shadow-lg rounded-xl p-8">
+        <form method="POST" class="space-y-5">
+            {{ form.hidden_tag() }}
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">
+                    {{ form.username.label.text }}
+                </label>
+                {{ form.username(class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-600") }}
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">
+                    {{ form.password.label.text }}
+                </label>
+                {{ form.password(class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-600") }}
+            </div>
+
+            <div>
+                {{ form.submit(class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg shadow-md hover:shadow-lg transition-all duration-200") }}
+            </div>
+        </form>
+    </div>
+
+    <!-- Tarjeta lateral informativa -->
+    <div class="bg-blue-50 border border-blue-200 rounded-xl p-8 shadow-sm">
+        <h3 class="text-lg font-semibold text-blue-900 mb-4">
+            ℹ️ Información
+        </h3>
+
+        <p class="text-gray-700 mb-4">
+            Solo los usuarios autenticados pueden añadir, editar o eliminar animales.
+        </p>
+
+        <ul class="text-sm text-gray-600 space-y-2">
+            <li>• Si no tienes cuenta, regístrate primero.</li>
+            <li>• Las contraseñas están cifradas.</li>
+            <li>• Tu sesión se mantiene activa hasta cerrar sesión.</li>
+        </ul>
+    </div>
+
+</div>
+
+{% endblock %}

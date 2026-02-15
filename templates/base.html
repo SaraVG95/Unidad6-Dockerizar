@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mi aplicación Flask{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-green-50 text-gray-800 min-h-screen flex flex-col bg-[url('https://www.transparenttextures.com/patterns/leaf.png')]">
+
+    <!-- Intro -->
+    <header class="bg-green-800 text-white shadow-md">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold tracking-wide">
+                🐯 App de Gestión de Animales
+            </h1>
+            <!-- Navbar que distingue si has iniciado sesión o no, para las distintas opciones -->
+            <nav class="space-x-4 text-sm font-medium flex items-center">
+                <a href="/" class="hover:text-green-200 transition">Inicio</a>
+                <a href="/list" class="hover:text-green-200 transition">Listar animales</a>
+
+                {% if session.get("user") %}
+                    <a href="/add" class="hover:text-green-200 transition">
+                        Añadir animal
+                    </a>
+
+                    <span class="ml-6 text-green-200">
+                        {{ session.get("user") }}
+                    </span>
+
+                    <a href="/logout" class="hover:text-red-300 transition ml-3">
+                        Cerrar sesión
+                    </a>
+                {% else %}
+                    <a href="/login" class="hover:text-green-200 transition ml-6">
+                        Login
+                    </a>
+                    <a href="/register" class="hover:text-green-200 transition">
+                        Registro
+                    </a>
+                {% endif %}
+            </nav>
+
+
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="flex-grow max-w-5xl mx-auto px-6 py-8">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <ul class="mb-6 space-y-2">
+                {% for category, message in messages %}
+                    <li class="
+                        px-4 py-2 rounded-lg shadow-sm
+                        {% if category == 'success' %}
+                            bg-green-100 border border-green-300 text-green-800
+                        {% elif category == 'info' %}
+                            bg-blue-100 border border-blue-300 text-blue-800
+                        {% elif category == 'danger' %}
+                            bg-red-100 border border-red-300 text-red-800
+                        {% else %}
+                            bg-gray-100 border border-gray-300 text-gray-800
+                        {% endif %}
+                    ">
+                        {{ message }}
+                    </li>
+                {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+
+        {% block content %}
+        <!-- Aquí irá el contenido de cada página -->
+        {% endblock %}
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-green-900 text-green-100 text-sm text-center py-4 mt-6">
+        <p>Proyecto Python ©Sara Valdivieso Godoy</p>
+    </footer>
+
+</body>
+</html>

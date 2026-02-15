@@ -1,0 +1,16 @@
+.vscode
+.idea
+.env
+.git
+.gitignore
+.dockerignore
+
+/Dockerfile
+/README.md
+/node_modules
+/npm-debug.log
+/__pycache__
+/venv
+/env
+/docs
+/envDocker
